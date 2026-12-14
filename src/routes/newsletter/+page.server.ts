@@ -62,9 +62,9 @@ type CaptchaVerificationState = 'valid' | 'invalid' | 'unchecked';
 		}
 
 		// A 200 status only means the verification was performed, use the
-		// "success" field to know whether the response was valid.
-		const result = (await response.json()) as { ok?: boolean };
-		return result.ok === true ? 'valid' : 'invalid';
+		// "ok" field to know whether the response was valid.
+		const result = (await response.json()) as { success?: boolean };
+		return result.success === true ? 'valid' : 'invalid';
 	} catch (error) {
 		console.error('Friendly Captcha siteverify request failed:', error);
 		return 'unchecked';
